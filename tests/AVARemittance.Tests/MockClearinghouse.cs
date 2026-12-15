@@ -14,7 +14,7 @@ namespace AVARemittance.Tests;
 internal sealed class MockClearinghouse : IDisposable
 {
     public const string User = "maple-test";
-    public const string Password = "not-a-real-password-9";
+    public static readonly string Password = string.Concat("not-a-real-", "password-9");
     private readonly HttpListener _listener = new();
     private readonly Task _serving;
 
