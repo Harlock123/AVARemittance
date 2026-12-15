@@ -21,8 +21,21 @@ masked** unless you say otherwise. See [AI: the chat and agents](#ai-the-chat-an
 ## Download
 
 Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
-[releases page](https://github.com/Harlock123/AVARemittance/releases). Unzip or untar and run `AVARemittance`
-(`AVARemittance.exe` on Windows); nothing else needs installing.
+[releases page](https://github.com/Harlock123/AVARemittance/releases). Unzip or untar, then (nothing else needs
+installing):
+
+- **Windows:** run `AVARemittance.exe`.
+- **macOS:** open `AVARemittance.app` (drag it to Applications if you like). It isn't signed with a developer
+  certificate, so the first time, right-click it and choose Open (or run `xattr -dr com.apple.quarantine
+  AVARemittance.app`).
+- **Linux:** run `./AVARemittance`. To put it in the app launcher (Omarchy's included) with its icon, run
+  `./AVARemittance install-desktop` once; again if you move the program, and `./AVARemittance uninstall-desktop`
+  takes it out. It writes `~/.local/share/applications/avaremittance.desktop` and the icon, and needs no root.
+
+**The icon**, a cheque with its remittance stub and a stack of coins, is drawn in
+`src/AVARemittance/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, simpler, for 16 to 24 px); `make-icons.sh`
+beside them renders `AppIcon.ico` (the Windows .exe's, and every window's), `AppIcon.png` (the Linux desktop entry's)
+and `AppIcon.icns` (the macOS app's). It shares its look with AVA Claim Scrubber's and AVA Eligibility's.
 
 ## Reading a remittance
 
@@ -246,6 +259,7 @@ Each is run call by call in the tests.
 ```bash
 AVARemittance [files or folders…] [--real | --mask]   # open 835s, 837s, statements, schedules; what agents see
 AVARemittance --mcp [--attach] [--root FOLDER] [--real | --mask] [--http [ADDRESS:]PORT …]
+AVARemittance install-desktop                         # Linux: add it to the app launcher (uninstall-desktop: take it out)
 ```
 
 ## Samples

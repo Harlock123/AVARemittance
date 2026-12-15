@@ -37,6 +37,9 @@ public static class McpCommandLine
           --cert FILE --key FILE
                          Serve HTTPS with this certificate and private key (PEM files).
 
+        AVARemittance install-desktop     Linux: adds the program to the app launcher, with its icon
+                                          (~/.local/share/applications); again after moving it.
+        AVARemittance uninstall-desktop   Linux: takes it out again.
         """;
 
     /// <summary>The network door's port unless another is given.</summary>

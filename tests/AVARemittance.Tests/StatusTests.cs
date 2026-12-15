@@ -61,12 +61,12 @@ public sealed class StatusTests
     [Theory]
     [InlineData("mime")]
     [InlineData("soap")]
-    public void A_276_goes_in_a_core_envelope_and_the_277_comes_back(string envelope)
+    public async Task A_276_goes_in_a_core_envelope_and_the_277_comes_back(string envelope)
     {
         using var mock = new MockClearinghouse();
         var one = StatusRequest.Build([Waiting()[1]], new StatusSettings(), SampleTime);
         using var http = new HttpClient();
-        var r = new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), MockClearinghouse.Password, SampleTime).GetAwaiter().GetResult();
+        var r = await new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), MockClearinghouse.Password, SampleTime);
         Assert.True(r.Ok, $"{r.ErrorCode} {r.ErrorMessage}");
         Assert.Equal(CoreClient.StatusResponseType, r.PayloadType);
         var answer = Assert.Single(StatusReader.Read(X12File.Parse(r.Payload), "x"));
@@ -74,17 +74,17 @@ public sealed class StatusTests
         var sent = Assert.Single(mock.Requests);
         Assert.Equal(("X12_276_Request_005010X212", "RealTime", "RIVERBEND", "MOCKCH", "2.2.0"), (sent["PayloadType"], sent["ProcessingMode"], sent["SenderID"], sent["ReceiverID"], sent["CORERuleVersion"]));
         Assert.Equal(one.Text, sent["Payload"]);
-        var wrong = new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), "guess", SampleTime).GetAwaiter().GetResult();
+        var wrong = await new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), "guess", SampleTime);
         Assert.Equal(("UserNameAndPasswordInvalid", false), (wrong.ErrorCode, wrong.Ok));
     }
 
     [Fact]
-    public void Each_claim_is_asked_alone_and_its_277_saved()
+    public async Task Each_claim_is_asked_alone_and_its_277_saved()
     {
         using var mock = new MockClearinghouse { Failures = 1 };
         var folder = Directory.CreateTempSubdirectory("remit-status-").FullName;
         using var http = new HttpClient();
-        var asked = StatusRealTime.AskAsync(Waiting(), new StatusSettings { ControlNumber = 40 }, Settings(mock), MockClearinghouse.Password, new CoreClient(http), folder, SampleTime).GetAwaiter().GetResult();
+        var asked = await StatusRealTime.AskAsync(Waiting(), new StatusSettings { ControlNumber = 40 }, Settings(mock), MockClearinghouse.Password, new CoreClient(http), folder, SampleTime);
         Assert.Equal(2, asked.Count);
         Assert.Equal(("RB26116", "Receiver Down", (string?)null), (asked[0].Claim.Account, asked[0].Response.ErrorCode, asked[0].Saved));
         Assert.Equal(Path.Combine(folder, "RB26117-261124-277.x12"), asked[1].Saved);

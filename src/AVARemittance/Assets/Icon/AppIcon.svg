@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVA Remittance's icon: a cheque with its remittance stub (the perforation between them), and a stack of
+       coins, what the payer paid. One of a family with AVA Claim Scrubber (a claim under a magnifier) and AVA
+       Eligibility (a coverage card and shield): the same dark tile and paper, each with its own colour and object.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns (with AppIcon-small.svg for the smallest sizes): run
+       make-icons.sh beside it after changing it. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22324a"/>
+      <stop offset="1" stop-color="#101a28"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fc"/>
+      <stop offset="1" stop-color="#d9e2ec"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#f5b83a"/>
+    </linearGradient>
+    <linearGradient id="coinside" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d48f1c"/>
+      <stop offset="0.45" stop-color="#f0b03a"/>
+      <stop offset="1" stop-color="#c47f14"/>
+    </linearGradient>
+    <clipPath id="cheque"><rect x="24" y="32" width="208" height="120" rx="14"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#tile)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="42.5" fill="none" stroke="#3a4d66" stroke-width="3"/>
+  <!-- the cheque: the remittance stub on the left, the perforation, and the cheque's amount box, lines and signature -->
+  <g clip-path="url(#cheque)">
+    <rect x="24" y="32" width="208" height="120" fill="url(#paper)"/>
+    <rect x="24" y="32" width="62" height="120" fill="#f5c04a"/>
+  </g>
+  <g fill="#a86f12">
+    <rect x="36" y="54" width="38" height="9" rx="4.5"/>
+    <rect x="36" y="74" width="28" height="9" rx="4.5"/>
+    <rect x="36" y="94" width="34" height="9" rx="4.5"/>
+  </g>
+  <line x1="86" y1="38" x2="86" y2="146" stroke="#5d6f86" stroke-width="4" stroke-dasharray="7 6"/>
+  <g fill="#8193a9">
+    <rect x="102" y="54" width="64" height="10" rx="5"/>
+    <rect x="102" y="76" width="44" height="10" rx="5"/>
+  </g>
+  <rect x="176" y="50" width="42" height="20" rx="5" fill="none" stroke="#e0a22a" stroke-width="5"/>
+  <path d="M102 122 Q110 106 118 122 T134 122 T150 122" fill="none" stroke="#5d6f86" stroke-width="5" stroke-linecap="round"/>
+  <!-- the coins: what was paid -->
+  <g fill="#0b1119" stroke="#0b1119" stroke-width="14" stroke-linejoin="round">
+    <path d="M130 196 V211 A46 15 0 0 0 222 211 V196 Z"/>
+    <ellipse cx="176" cy="196" rx="46" ry="15"/>
+    <path d="M130 174 V189 A46 15 0 0 0 222 189 V174 Z"/>
+    <ellipse cx="176" cy="174" rx="46" ry="15"/>
+    <path d="M130 152 V167 A46 15 0 0 0 222 167 V152 Z"/>
+    <ellipse cx="176" cy="152" rx="46" ry="15"/>
+  </g>
+    <path d="M130 196 V211 A46 15 0 0 0 222 211 V196 Z" fill="url(#coinside)"/>
+    <path d="M130 204.2 A46 15 0 0 0 222 204.2" fill="none" stroke="#a86f12" stroke-width="2.5"/>
+    <ellipse cx="176" cy="196" rx="46" ry="15" fill="url(#coin)"/>
+    <ellipse cx="176" cy="196" rx="35" ry="10" fill="none" stroke="#c98a1a" stroke-width="3"/>
+    <path d="M130 174 V189 A46 15 0 0 0 222 189 V174 Z" fill="url(#coinside)"/>
+    <path d="M130 182.2 A46 15 0 0 0 222 182.2" fill="none" stroke="#a86f12" stroke-width="2.5"/>
+    <ellipse cx="176" cy="174" rx="46" ry="15" fill="url(#coin)"/>
+    <ellipse cx="176" cy="174" rx="35" ry="10" fill="none" stroke="#c98a1a" stroke-width="3"/>
+    <path d="M130 152 V167 A46 15 0 0 0 222 167 V152 Z" fill="url(#coinside)"/>
+    <path d="M130 160.2 A46 15 0 0 0 222 160.2" fill="none" stroke="#a86f12" stroke-width="2.5"/>
+    <ellipse cx="176" cy="152" rx="46" ry="15" fill="url(#coin)"/>
+    <ellipse cx="176" cy="152" rx="35" ry="10" fill="none" stroke="#c98a1a" stroke-width="3"/>
+</svg>
